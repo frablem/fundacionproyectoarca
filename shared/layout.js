@@ -88,10 +88,24 @@ const GUARDIANES = [
   },
   {
     tier: 'Guardián Diamante',
-    amount: '$30.000 o más',
+    amount: '$30.000',
     color: '#bf99d1',
     copy: 'Eres parte de la red que permite que Proyecto Arca siga creciendo y transformando historias.',
     link: 'https://esponsor.com/fundacion-proyecto-arca/subscribe/1CfJzuc2uHittqxqkcrvEr'
+  },
+  {
+    tier: 'Guardián Estrella',
+    amount: '$50.000',
+    color: '#f2b705',
+    copy: 'Tu aporte nos permite sostener rescates, tratamientos y cuidados especiales, siendo un apoyo fundamental para que podamos seguir transformando historias.',
+    link: 'https://esponsor.com/fundacion-proyecto-arca/subscribe/1CfoYGwtKivMAejcr26vsr'
+  },
+  {
+    tier: 'Guardián Corona',
+    amount: '$100.000',
+    color: '#77368b',
+    copy: 'Tu aporte nos permite responder ante casos que requieren cuidados especiales, tratamientos veterinarios y apoyo continuo, ayudándonos a transformar historias y dar nuevas oportunidades.',
+    link: 'https://esponsor.com/fundacion-proyecto-arca/subscribe/1CfoXnW4aGAbpu7YUWyTS6'
   }
 ];
 

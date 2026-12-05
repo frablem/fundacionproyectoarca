@@ -1076,6 +1076,7 @@ legend {
   .help-item { grid-template-columns: 3rem minmax(0, 1fr); }
   .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guardian-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guardian-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.5rem); }
   .donation-layout { grid-template-columns: minmax(0, 1fr) minmax(330px, 0.9fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
   .bank-sheet { padding: 1.6rem; }
   .form-card { padding: 1.8rem; }
@@ -1113,9 +1114,8 @@ legend {
   .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .article-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .guardian-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .guardian-card:nth-child(-n + 3) { grid-column: span 2; }
-  .guardian-card:nth-child(4) { grid-column: 2 / span 2; }
-  .guardian-card:nth-child(5) { grid-column: 4 / span 2; }
+  .guardian-card { grid-column: span 2; }
+  .guardian-card:last-child:nth-child(odd) { grid-column: 3 / span 2; justify-self: stretch; width: auto; }
   .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .step-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1125,6 +1125,10 @@ legend {
 
 @media (min-width: 1100px) {
   .hero { min-height: 620px; }
+  /* 7 niveles: 4 arriba y 3 centrados abajo. */
+  .guardian-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .guardian-card:nth-child(5) { grid-column: 2 / span 2; }
+  .guardian-card:last-child:nth-child(odd) { grid-column: span 2; }
   .mission-grid { column-gap: 3rem; }
 }
 
