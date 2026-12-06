@@ -52,9 +52,11 @@ const TRANSFERENCIA = [
   { label: 'Correo', value: CONTACT_EMAIL }
 ];
 
-/* Socios Guardianes FPA 365 — montos y textos escritos por la fundación.
-   Los aportes se suscriben en eSponsor; cada plan tiene su propia página
-   de suscripción en /subscribe/<id>. ESPONSOR_URL es la página general,
+/* Socios Guardianes FPA 365 — la fundación administra los niveles en el
+   panel de Cloe (módulo Guardianes) y el sitio los lee de ahí. Esta lista es
+   sólo el respaldo si el panel no responde; no hace falta tocarla para
+   cambiar un nivel. Los aportes se suscriben en eSponsor; cada plan tiene su
+   propia página en /subscribe/<id>. ESPONSOR_URL es la página general,
    usada como acceso rápido fuera de la grilla de niveles. */
 const ESPONSOR_URL = 'https://esponsor.com/fundacion-proyecto-arca/subscribe';
 const GUARDIANES = [

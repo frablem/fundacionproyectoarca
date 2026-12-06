@@ -532,11 +532,30 @@ const SociosGuardianes = () => {
   const { GUARDIANES, CONTACT_EMAIL } = window.SiteConfig;
   const { trackEvent } = window.SharedComponents;
 
-  /* Cada tramo apunta a la página de planes de eSponsor en cuanto el link exista.
-     Mientras el campo siga siendo un marcador, cae a correo sin romper nada:
-     basta con pegar la URL en GUARDIANES para que el cobro mensual quede activo. */
+  /* Los niveles se administran en el panel de Cloe (módulo Guardianes).
+     Los ocultos no salen. Si el panel no responde o no tiene niveles, se
+     muestra la lista de respaldo de GUARDIANES para que la sección nunca
+     quede vacía. */
+  const { data, loading } = useCollection('guardianes', {
+    filter: (g) => g.status !== 'hidden' && String(g.name || '').trim(),
+    sort: (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)
+  });
+  const colorSeguro = (c) => (/^#[0-9a-f]{6}$/i.test(String(c || '')) ? c : '#77368b');
+  const niveles = data.length
+    ? data.map((g) => ({
+        id: g.id,
+        tier: String(g.name).trim(),
+        amount: String(g.amount || '').trim(),
+        color: colorSeguro(g.color),
+        copy: String(g.description || '').trim(),
+        link: String(g.link || '').trim()
+      }))
+    : GUARDIANES;
+
+  /* Cada nivel apunta a su página de suscripción en eSponsor. Sólo se aceptan
+     links https; si falta o no es válido, cae a correo sin romper nada. */
   const destino = (g) => {
-    const esUrl = typeof g.link === 'string' && g.link.indexOf('http') === 0;
+    const esUrl = /^https:\/\/[^\s"'<>]+$/i.test(g.link || '');
     return esUrl
       ? { href: g.link, externo: true, metodo: 'esponsor' }
       : {
@@ -561,11 +580,12 @@ const SociosGuardianes = () => {
           </p>
         </div>
 
+        {loading ? <Cargando label="Cargando niveles…" /> : (
         <div className="guardian-grid">
-          {GUARDIANES.map((g) => {
+          {niveles.map((g) => {
             const d = destino(g);
             return (
-              <article key={g.tier} className="guardian-card reveal">
+              <article key={g.id || g.tier} className="guardian-card reveal">
                 <p className="guardian-tier">
                   <span className="guardian-dot" style={{ background: g.color }} aria-hidden="true"></span>
                   {g.tier}
@@ -576,12 +596,13 @@ const SociosGuardianes = () => {
                   target={d.externo ? '_blank' : undefined}
                   rel={d.externo ? 'noreferrer' : undefined}
                   onClick={() => trackEvent('donation_start', { placement: 'guardianes', method: d.metodo, tier: g.tier })}>
-                  Quiero ser {g.tier.replace('Guardián ', '')}
+                  Quiero ser {g.tier.replace(/^guardi[aá]n\s+/i, '')}
                 </a>
               </article>
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );
