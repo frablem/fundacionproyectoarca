@@ -13,27 +13,26 @@
   <meta property="og:url" content="https://proyectoarcafundacion.cl/contacto" />
   <link rel="canonical" href="https://proyectoarcafundacion.cl/contacto" />
   <meta name="theme-color" content="#77368B" />
-  <link rel="icon" type="image/png" href="/media/logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="/media/logo-96.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="/shared/dompurify.min.js"></script>
-  <script type="text/babel" src="/shared/layout.js?v=20261004-forms"></script>
-  <script type="text/babel" src="/shared/app.js?v=20261209-forms"></script>
+  <script defer src="/shared/htm.min.js?v=3.1.1"></script>
+  <script defer src="/shared/layout.js?v=20261209-perf"></script>
+  <script defer src="/shared/app.js?v=20261209-perf"></script>
   <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { initializeFirestore, collection, query, where, orderBy, limit, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-    const firebaseConfig = { apiKey: "AIzaSyBVEpigRETBVYVcEhL1fvG0oM-Eph6teiI", authDomain: "fundacion-cloe.firebaseapp.com", projectId: "fundacion-cloe", storageBucket: "fundacion-cloe.firebasestorage.app", messagingSenderId: "911205802218", appId: "1:911205802218:web:86acc81671f9e643da7793" };
-    const FOUNDATION_UID = "sbvzDic2J1XpbstGsWYU4I4KkMy1";
-    const APP_ID = "fundacion-cloe";
-    const app = initializeApp(firebaseConfig); const db = initializeFirestore(app, { experimentalForceLongPolling: true });
-    window.FBase = { db, collection, query, where, orderBy, limit, onSnapshot, getDocs, FOUNDATION_UID, APP_ID };
-    window.dispatchEvent(new Event('fbase-ready'));
+  <script>
+    /* CMS de Fundación Cloe: el código compartido lee Firestore por REST con este UID.
+       El SDK de Firebase solo se descarga si esa lectura falla (loadFBase). */
+    window.FBaseConfig = {
+      FOUNDATION_UID: "sbvzDic2J1XpbstGsWYU4I4KkMy1",
+      APP_ID: "fundacion-cloe",
+      firebaseConfig: { apiKey: "AIzaSyBVEpigRETBVYVcEhL1fvG0oM-Eph6teiI", authDomain: "fundacion-cloe.firebaseapp.com", projectId: "fundacion-cloe", storageBucket: "fundacion-cloe.firebasestorage.app", messagingSenderId: "911205802218", appId: "1:911205802218:web:86acc81671f9e643da7793" },
+    };
   </script>
   <script src="/shared/forms.js?v=20261004"></script>
 </head>
@@ -41,7 +40,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div id="root"></div>
 
-  <script type="text/babel">
+  <script type="module">
     const { Navbar, Footer, IconArrow, IconMail, IconInstagram, IconFacebook, IconTikTok, IconPin, trackEvent } = window.SharedComponents;
     const { useReveal, EmailForm, Field, TextArea, Check } = window.SharedApp;
     const { CONTACT_EMAIL, INSTAGRAM_URL, INSTAGRAM_HANDLE, INSTAGRAM_EDUCA_URL, INSTAGRAM_EDUCA_HANDLE, FACEBOOK_URL, FACEBOOK_LABEL, TIKTOK_URL, TIKTOK_HANDLE } = window.SiteConfig;
@@ -77,8 +76,8 @@
       }[tipo];
 
       return (
-        <React.Fragment>
-          <Navbar active="contacto" />
+        html`<${React.Fragment}>
+          <${Navbar} active="contacto" />
           <main id="contenido">
 
             <section className="wrap page-hero" aria-labelledby="page-title">
@@ -86,8 +85,7 @@
                 <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true"></span>Conversemos</p>
                 <h1 id="page-title">Hablemos de cómo ayudar.</h1>
                 <p className="lede">
-                  Escríbenos para ofrecer tu casa como hogar temporal, colaborar, contarnos un caso o
-                  pedir una charla educativa. Leemos todo.
+                  Escríbenos para ofrecer tu casa como hogar temporal, colaborar, contarnos un caso o pedir una charla educativa. Leemos todo.
                 </p>
               </div>
             </section>
@@ -101,133 +99,126 @@
                 <div className="form-layout">
                   <div className="reveal">
                     <div className="form-switch" role="group" aria-label="Motivo del mensaje">
-                      {TIPOS.map((t) => (
-                        <button key={t.key} type="button"
-                          className={'chip' + (tipo === t.key ? ' is-active' : '')}
-                          aria-pressed={tipo === t.key}
-                          onClick={() => setTipo(t.key)}>
-                          {t.label}
-                        </button>
+                      ${TIPOS.map((t) => (
+                        html`<button key=${t.key} type="button"
+                          className=${'chip' + (tipo === t.key ? ' is-active' : '')}
+                          aria-pressed=${tipo === t.key}
+                          onClick=${() => setTipo(t.key)}>
+                          ${t.label}
+                        </button>`
                       ))}
                     </div>
 
-                    <EmailForm
-                      key={tipo}
-                      tipo={tipo}
+                    <${EmailForm}
+                      key=${tipo}
+                      tipo=${tipo}
                       submitLabel="Enviar mensaje"
-                      successTitle={exito.title}
-                      successText={exito.text}
+                      successTitle=${exito.title}
+                      successText=${exito.text}
                     >
-                      <input type="hidden" name="motivo" value={actual.label} />
+                      <input type="hidden" name="motivo" value=${actual.label} />
 
                       <fieldset>
                         <legend>Tus datos</legend>
                         <div className="field-grid">
-                          <Field id="nombre" label="Nombre y apellido" name="nombre" required autoComplete="name" />
-                          <Field id="email" label="Correo" name="email" type="email" required autoComplete="email" />
-                          <Field id="telefono" label="Teléfono o WhatsApp" name="telefono" type="tel" autoComplete="tel" />
-                          <Field id="ciudad" label="Ciudad" name="ciudad" required
+                          <${Field} id="nombre" label="Nombre y apellido" name="nombre" required autoComplete="name" />
+                          <${Field} id="email" label="Correo" name="email" type="email" required autoComplete="email" />
+                          <${Field} id="telefono" label="Teléfono o WhatsApp" name="telefono" type="tel" autoComplete="tel" />
+                          <${Field} id="ciudad" label="Ciudad" name="ciudad" required
                             hint="La Serena, Coquimbo, Santiago u otra." />
                         </div>
                       </fieldset>
 
-                      {tipo === 'hogar_temporal' ? (
-                        <fieldset>
+                      ${tipo === 'hogar_temporal' ? (
+                        html`<fieldset>
                           <legend>Sobre tu espacio</legend>
                           <div className="field-grid">
-                            <Field id="tipo_vivienda" label="Tipo de vivienda" name="tipo_vivienda" required>
+                            <${Field} id="tipo_vivienda" label="Tipo de vivienda" name="tipo_vivienda" required>
                               <select id="tipo_vivienda" name="tipo_vivienda" required defaultValue="">
                                 <option value="" disabled>Selecciona una opción</option>
                                 <option>Casa</option>
                                 <option>Departamento</option>
                                 <option>Otro</option>
                               </select>
-                            </Field>
-                            <Field id="ventanas_protegidas" label="¿Ventanas y balcones protegidos?" name="ventanas_protegidas" required>
+                            </${Field}>
+                            <${Field} id="ventanas_protegidas" label="¿Ventanas y balcones protegidos?" name="ventanas_protegidas" required>
                               <select id="ventanas_protegidas" name="ventanas_protegidas" required defaultValue="">
                                 <option value="" disabled>Selecciona una opción</option>
                                 <option>Sí, ya tengo mallas</option>
                                 <option>No, pero puedo instalarlas</option>
                                 <option>No</option>
                               </select>
-                            </Field>
-                            <Field id="disponibilidad" label="¿Por cuánto tiempo podrías?" name="disponibilidad" required
+                            </${Field}>
+                            <${Field} id="disponibilidad" label="¿Por cuánto tiempo podrías?" name="disponibilidad" required
                               hint="Unas semanas, unos meses, sin plazo definido." />
-                            <Field id="otros_animales" label="¿Tienes otros animales?" name="otros_animales"
+                            <${Field} id="otros_animales" label="¿Tienes otros animales?" name="otros_animales"
                               hint="Cuáles y cómo se llevan con gatos." />
                           </div>
-                          <div className="check-list" style={{ marginTop: '1rem' }}>
-                            <Check name="acepta_visita" label="Entiendo que conversaremos antes y que podemos coordinar una visita." />
-                            <Check name="acepta_seguimiento" label="Me comprometo a mantener el contacto mientras el gato esté conmigo." />
+                          <div className="check-list" style=${{ marginTop: '1rem' }}>
+                            <${Check} name="acepta_visita" label="Entiendo que conversaremos antes y que podemos coordinar una visita." />
+                            <${Check} name="acepta_seguimiento" label="Me comprometo a mantener el contacto mientras el gato esté conmigo." />
                           </div>
-                        </fieldset>
+                        </fieldset>`
                       ) : null}
 
                       <fieldset>
                         <legend>Tu mensaje</legend>
                         <div className="field-grid">
-                          <TextArea id="mensaje" label="Cuéntanos" name="mensaje" required rows={6}
-                            placeholder={
-                              tipo === 'hogar_temporal'
+                          <${TextArea} id="mensaje" label="Cuéntanos" name="mensaje" required rows=${6}
+                            placeholder=${tipo === 'hogar_temporal'
                                 ? 'Cuéntanos con quién vives, cómo es tu casa y qué te motivó a ofrecerla.'
-                                : 'Escríbenos con calma. Si es un caso de rescate, incluye la ciudad, el lugar exacto y en qué estado está el gato.'
-                            } />
+                                : 'Escríbenos con calma. Si es un caso de rescate, incluye la ciudad, el lugar exacto y en qué estado está el gato.'} />
                         </div>
                       </fieldset>
-                    </EmailForm>
+                    </${EmailForm}>
                   </div>
 
                   <aside className="contact-aside reveal">
                     <div className="contact-block">
                       <h3>Escríbenos directo</h3>
                       <div className="contact-list">
-                        <a href={'mailto:' + CONTACT_EMAIL}
-                          onClick={() => trackEvent('contact_start', { placement: 'contacto_aside', method: 'email' })}>
-                          <IconMail size={17} /> {CONTACT_EMAIL}
+                        <a href=${'mailto:' + CONTACT_EMAIL}
+                          onClick=${() => trackEvent('contact_start', { placement: 'contacto_aside', method: 'email' })}>
+                          <${IconMail} size=${17} /> ${CONTACT_EMAIL}
                         </a>
-                        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-                          <IconInstagram size={17} /> {INSTAGRAM_HANDLE}
+                        <a href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                          <${IconInstagram} size=${17} /> ${INSTAGRAM_HANDLE}
                         </a>
-                        <a href={INSTAGRAM_EDUCA_URL} target="_blank" rel="noreferrer">
-                          <IconInstagram size={17} /> {INSTAGRAM_EDUCA_HANDLE}
+                        <a href=${INSTAGRAM_EDUCA_URL} target="_blank" rel="noreferrer">
+                          <${IconInstagram} size=${17} /> ${INSTAGRAM_EDUCA_HANDLE}
                         </a>
-                        <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
+                        <a href=${FACEBOOK_URL} target="_blank" rel="noreferrer"
                           aria-label="Facebook de Fundación Proyecto Arca">
-                          <IconFacebook size={17} /> Facebook · {FACEBOOK_LABEL}
+                          <${IconFacebook} size=${17} /> Facebook · ${FACEBOOK_LABEL}
                         </a>
-                        <a href={TIKTOK_URL} target="_blank" rel="noreferrer"
-                          aria-label={'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
-                          <IconTikTok size={17} /> TikTok · {TIKTOK_HANDLE}
+                        <a href=${TIKTOK_URL} target="_blank" rel="noreferrer"
+                          aria-label=${'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
+                          <${IconTikTok} size=${17} /> TikTok · ${TIKTOK_HANDLE}
                         </a>
-                        <p className="location-line" style={{ marginTop: '0.4rem' }}>
-                          <IconPin /><span>La Serena · Coquimbo · Santiago</span>
+                        <p className="location-line" style=${{ marginTop: '0.4rem' }}>
+                          <${IconPin} /><span>La Serena · Coquimbo · Santiago</span>
                         </p>
                       </div>
                     </div>
 
                     <div className="contact-block">
                       <h3>Antes de escribir</h3>
-                      <p style={{ margin: '0 0 0.7rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
-                        <strong>¿Encontraste un gato en la calle?</strong> Cuéntanos la ciudad, el
-                        lugar exacto y su estado, y adjunta fotos si puedes. Nuestra capacidad depende
-                        de los hogares temporales disponibles, así que no siempre podemos recibir,
-                        pero siempre respondemos y orientamos.
+                      <p style=${{ margin: '0 0 0.7rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
+                        <strong>¿Encontraste un gato en la calle?</strong> Cuéntanos la ciudad, el lugar exacto y su estado, y adjunta fotos si puedes. Nuestra capacidad depende de los hogares temporales disponibles, así que no siempre podemos recibir, pero siempre respondemos y orientamos.
                       </p>
-                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
-                        <strong>Somos voluntarias.</strong> Podemos demorar unos días en responder.
-                        Si es una urgencia veterinaria, acude primero a una clínica.
+                      <p style=${{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
+                        <strong>Somos voluntarias.</strong> Podemos demorar unos días en responder. Si es una urgencia veterinaria, acude primero a una clínica.
                       </p>
                     </div>
 
                     <div className="contact-block">
                       <h3>Charlas educativas</h3>
-                      <p style={{ margin: '0 0 0.9rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
-                        Hacemos charlas de tenencia responsable en colegios y jardines infantiles,
-                        sin costo. Escríbenos con el nombre del establecimiento, la ciudad y el curso.
+                      <p style=${{ margin: '0 0 0.9rem', color: 'var(--muted)', fontSize: '0.9rem' }}>
+                        Hacemos charlas de tenencia responsable en colegios y jardines infantiles, sin costo. Escríbenos con el nombre del establecimiento, la ciudad y el curso.
                       </p>
-                      <a className="text-link" href={'mailto:' + CONTACT_EMAIL + '?subject=Solicitud%20de%20charla%20educativa'}
-                        onClick={() => trackEvent('contact_start', { placement: 'contacto_charlas', method: 'email' })}>
-                        Solicitar una charla <IconArrow size={16} />
+                      <a className="text-link" href=${'mailto:' + CONTACT_EMAIL + '?subject=Solicitud%20de%20charla%20educativa'}
+                        onClick=${() => trackEvent('contact_start', { placement: 'contacto_charlas', method: 'email' })}>
+                        Solicitar una charla <${IconArrow} size=${16} />
                       </a>
                     </div>
                   </aside>
@@ -235,12 +226,12 @@
               </div>
             </section>
           </main>
-          <Footer />
-        </React.Fragment>
+          <${Footer} />
+        </${React.Fragment}>`
       );
     };
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
   </script>
 </body>
 </html>

@@ -2,6 +2,11 @@
    Navbar, Footer, SEO en runtime, analítica e iconos.
    Toda la configuración por cliente vive en el bloque de arriba. */
 
+/* Los componentes se escriben con htm (html`<div className=${x}>…</div>`), que React
+   entiende sin compilar JSX en el navegador. htm va en /shared/htm.min.js.
+   Componentes: <${Navbar} /> y </${Navbar}>; expresiones: ${valor}. */
+const html = htm.bind(React.createElement);
+
 /* ============================================================
    CONFIGURACIÓN DEL SITIO
    ============================================================ */
@@ -233,82 +238,82 @@ const initSeo = () => {
    ============================================================ */
 
 const Icon = ({ children, size, ...rest }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={size || 20} height={size || 20}
+  html`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width=${size || 20} height=${size || 20}
     fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-    aria-hidden="true" focusable="false" {...rest}>{children}</svg>
+    aria-hidden="true" focusable="false" ...${rest}>${children}</svg>`
 );
 
 const IconInstagram = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="3.6" />
     <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconFacebook = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <path d="M14.1 4.2h3.2v3.4h-2.3c-.8 0-1.2.4-1.2 1.3v1.7h3.4l-.5 3.5h-2.9V21h-3.6v-6.9H7.4v-3.5h2.8V8.9c0-3 1.5-4.7 3.9-4.7Z" fill="currentColor" stroke="none" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconTikTok = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <path d="M14.3 4v10.2a3.9 3.9 0 1 1-3.1-3.8v3.5a1.6 1.6 0 1 0 1 1.5V4h2.1Z" />
     <path d="M14.3 4c.4 2.1 1.7 3.4 3.7 3.8" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconMail = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
     <path d="m3.5 6.5 8.5 6 8.5-6" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconPin = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <path d="M12 21s7-4.6 7-10.3A7 7 0 0 0 5 10.7C5 16.4 12 21 12 21Z" />
     <circle cx="12" cy="10.4" r="2.3" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconArrow = (props) => (
-  <Icon {...props}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></Icon>
+  html`<${Icon} ...${props}><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></${Icon}>`
 );
 
 const IconCheck = (props) => (
-  <Icon {...props}><path d="m4.5 12.5 5 5 10-11" /></Icon>
+  html`<${Icon} ...${props}><path d="m4.5 12.5 5 5 10-11" /></${Icon}>`
 );
 
 const IconHeart = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <path d="M12 20.5S3.5 15.2 3.5 9.4a4.9 4.9 0 0 1 8.5-3.3 4.9 4.9 0 0 1 8.5 3.3c0 5.8-8.5 11.1-8.5 11.1Z" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconPaw = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <ellipse cx="7" cy="9" rx="1.9" ry="2.5" />
     <ellipse cx="12" cy="7" rx="1.9" ry="2.6" />
     <ellipse cx="17" cy="9" rx="1.9" ry="2.5" />
     <path d="M12 12.2c2.8 0 5 2 5 4.2 0 1.9-1.6 3.1-3.4 2.7-1-.2-2.2-.2-3.2 0-1.8.4-3.4-.8-3.4-2.7 0-2.2 2.2-4.2 5-4.2Z" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconRoute = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <circle cx="6" cy="6" r="2.5" />
     <circle cx="18" cy="18" r="2.5" />
     <path d="M8.5 6h5a4 4 0 0 1 0 8h-3a4 4 0 0 0 0 8" strokeDasharray="2.5 3" />
-  </Icon>
+  </${Icon}>`
 );
 
 const IconBook = (props) => (
-  <Icon {...props}>
+  html`<${Icon} ...${props}>
     <path d="M4 4.5h5.5A2.5 2.5 0 0 1 12 7v13a2 2 0 0 0-2-2H4Z" />
     <path d="M20 4.5h-5.5A2.5 2.5 0 0 0 12 7v13a2 2 0 0 1 2-2h6Z" />
-  </Icon>
+  </${Icon}>`
 );
 
 /* ============================================================
@@ -334,39 +339,39 @@ const Navbar = ({ active }) => {
   }, [open]);
 
   return (
-    <header className="site-header">
+    html`<header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="/" aria-label={FOUNDATION_NAME + ', inicio'}>
-          <img src="/media/logo.png" width="50" height="50" alt="" />
+        <a className="brand" href="/" aria-label=${FOUNDATION_NAME + ', inicio'}>
+          <img src="/media/logo-160.webp" width="50" height="50" alt="" />
           <span className="brand-copy">
-            <strong>{FOUNDATION_NAME}</strong>
-            <small>{FOUNDATION_TAGLINE}</small>
+            <strong>${FOUNDATION_NAME}</strong>
+            <small>${FOUNDATION_TAGLINE}</small>
           </span>
         </a>
 
-        <button ref={toggleRef} className="nav-toggle" type="button" aria-controls="primary-nav"
-          aria-expanded={open ? 'true' : 'false'} onClick={() => setOpen((v) => !v)}>
-          <span>{open ? 'Cerrar' : 'Menú'}</span>
+        <button ref=${toggleRef} className="nav-toggle" type="button" aria-controls="primary-nav"
+          aria-expanded=${open ? 'true' : 'false'} onClick=${() => setOpen((v) => !v)}>
+          <span>${open ? 'Cerrar' : 'Menú'}</span>
           <span className="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
         </button>
 
-        <nav className={'primary-nav' + (open ? ' is-open' : '')} id="primary-nav" aria-label="Navegación principal">
-          {navLinks.map((link) => (
-            <a key={link.key} href={link.href}
-              aria-current={active === link.key ? 'page' : undefined}
-              onClick={() => setOpen(false)}>{link.name}</a>
+        <nav className=${'primary-nav' + (open ? ' is-open' : '')} id="primary-nav" aria-label="Navegación principal">
+          ${navLinks.map((link) => (
+            html`<a key=${link.key} href=${link.href}
+              aria-current=${active === link.key ? 'page' : undefined}
+              onClick=${() => setOpen(false)}>${link.name}</a>`
           ))}
-          <a className="nav-instagram" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            <IconInstagram size={17} /> Instagram
+          <a className="nav-instagram" href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            <${IconInstagram} size=${17} /> Instagram
           </a>
           <a className="nav-donate" href="/donar"
-            aria-current={active === 'donar' ? 'page' : undefined}
-            onClick={() => { trackEvent('donation_start', { placement: 'navbar' }); setOpen(false); }}>
+            aria-current=${active === 'donar' ? 'page' : undefined}
+            onClick=${() => { trackEvent('donation_start', { placement: 'navbar' }); setOpen(false); }}>
             Donar
           </a>
         </nav>
       </div>
-    </header>
+    </header>`
   );
 };
 
@@ -375,28 +380,27 @@ const Navbar = ({ active }) => {
    ============================================================ */
 
 const Footer = () => (
-  <footer className="site-footer">
+  html`<footer className="site-footer">
     <div className="wrap">
       <div className="footer-grid">
         <div>
           <a className="footer-brand" href="/">
-            <img src="/media/logo.png" width="54" height="54" alt="" />
+            <img src="/media/logo-160.webp" width="54" height="54" alt="" loading="lazy" />
             <span>
-              <strong>{FOUNDATION_SHORT}</strong>
-              <small>{FOUNDATION_TAGLINE}</small>
+              <strong>${FOUNDATION_SHORT}</strong>
+              <small>${FOUNDATION_TAGLINE}</small>
             </span>
           </a>
           <p className="footer-blurb">
-            {SLOGAN} Rescatamos, rehabilitamos y buscamos familias responsables para gatos en
-            situación de abandono, y promovemos la tenencia responsable desde temprana edad.
+            ${SLOGAN} Rescatamos, rehabilitamos y buscamos familias responsables para gatos en situación de abandono, y promovemos la tenencia responsable desde temprana edad.
           </p>
         </div>
 
         <div>
           <p className="footer-heading">En este sitio</p>
           <nav className="footer-links" aria-label="Enlaces del pie de página">
-            {navLinks.map((link) => (
-              <a key={link.key} href={link.href}>{link.name}</a>
+            ${navLinks.map((link) => (
+              html`<a key=${link.key} href=${link.href}>${link.name}</a>`
             ))}
             <a href="/donar">Donar</a>
           </nav>
@@ -405,25 +409,25 @@ const Footer = () => (
         <div>
           <p className="footer-heading">Escríbenos</p>
           <div className="footer-contact">
-            <a href={'mailto:' + CONTACT_EMAIL}
-              onClick={() => trackEvent('contact_start', { placement: 'footer', method: 'email' })}>
-              <IconMail size={16} /> {CONTACT_EMAIL}
+            <a href=${'mailto:' + CONTACT_EMAIL}
+              onClick=${() => trackEvent('contact_start', { placement: 'footer', method: 'email' })}>
+              <${IconMail} size=${16} /> ${CONTACT_EMAIL}
             </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-              <IconInstagram size={16} /> {INSTAGRAM_HANDLE}
+            <a href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
+              <${IconInstagram} size=${16} /> ${INSTAGRAM_HANDLE}
             </a>
-            <a href={INSTAGRAM_EDUCA_URL} target="_blank" rel="noreferrer">
-              <IconBook size={16} /> {INSTAGRAM_EDUCA_HANDLE}
+            <a href=${INSTAGRAM_EDUCA_URL} target="_blank" rel="noreferrer">
+              <${IconBook} size=${16} /> ${INSTAGRAM_EDUCA_HANDLE}
             </a>
-            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
+            <a href=${FACEBOOK_URL} target="_blank" rel="noreferrer"
               aria-label="Facebook de Fundación Proyecto Arca">
-              <IconFacebook size={16} /> Facebook · {FACEBOOK_LABEL}
+              <${IconFacebook} size=${16} /> Facebook · ${FACEBOOK_LABEL}
             </a>
-            <a href={TIKTOK_URL} target="_blank" rel="noreferrer"
-              aria-label={'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
-              <IconTikTok size={16} /> TikTok · {TIKTOK_HANDLE}
+            <a href=${TIKTOK_URL} target="_blank" rel="noreferrer"
+              aria-label=${'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
+              <${IconTikTok} size=${16} /> TikTok · ${TIKTOK_HANDLE}
             </a>
-            <p className="location-line"><IconPin size={16} /><span>{FOUNDATION_TAGLINE}</span></p>
+            <p className="location-line"><${IconPin} size=${16} /><span>${FOUNDATION_TAGLINE}</span></p>
           </div>
         </div>
 
@@ -431,12 +435,12 @@ const Footer = () => (
           <p className="footer-heading">Donar</p>
           <p className="footer-donation">
             <strong>Banco Santander</strong><br />
-            Cuenta corriente {TRANSFERENCIA[4].value}<br />
-            {FOUNDATION_NAME}<br />
-            RUT {RUT_ONG}<br />
-            Comprobantes a {CONTACT_EMAIL}
+            Cuenta corriente ${TRANSFERENCIA[4].value}<br />
+            ${FOUNDATION_NAME}<br />
+            RUT ${RUT_ONG}<br />
+            Comprobantes a ${CONTACT_EMAIL}
             <a className="footer-donate-link" href="/donar"
-              onClick={() => trackEvent('donation_start', { placement: 'footer' })}>
+              onClick=${() => trackEvent('donation_start', { placement: 'footer' })}>
               Ver formas de aportar
             </a>
           </p>
@@ -445,7 +449,7 @@ const Footer = () => (
 
       <div className="footer-bottom">
         <p className="legal-line">
-          © {new Date().getFullYear()} {FOUNDATION_NAME} · Personalidad jurídica vigente · Reg. N° {REG_NUM}
+          © ${new Date().getFullYear()} ${FOUNDATION_NAME} · Personalidad jurídica vigente · Reg. N° ${REG_NUM}
         </p>
         <a href="https://fundacioncloe.com" target="_blank" rel="noreferrer" className="cloe-credit">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 207 207" aria-hidden="true">
@@ -455,7 +459,7 @@ const Footer = () => (
         </a>
       </div>
     </div>
-  </footer>
+  </footer>`
 );
 
 /* ============================================================
