@@ -109,9 +109,33 @@ const fetchAllDocs = (url, pageToken, acc) => {
     });
 };
 
+const DOCS_URL = 'https://firestore.googleapis.com/v1/projects/fundacion-cloe/databases/(default)/documents/';
+
+// Una consulta con filtro de igualdad. runQuery devuelve todos los resultados de una
+// vez (sin páginas), cada uno como { document } salvo el último, que puede venir vacío.
+const runEqualsQuery = (uid, name, field, value) =>
+  fetch(DOCS_URL + 'artifacts/fundacion-cloe/users/' + uid + ':runQuery', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: name }],
+        where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } }
+      }
+    })
+  })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error('rest ' + res.status))))
+    .then((rows) => rows.filter((r) => r.document).map((r) => unwrapDoc(r.document)));
+
+/* `where: ['status', 'published']` pide al servidor solo esos documentos. Hace falta
+   cuando la colección tiene registros privados (los niveles ocultos de Guardianes):
+   las reglas de Firestore solo dejan leer lo publicado, así que pedir la colección
+   entera y filtrar aquí ya no funciona, y además dejaría ver lo oculto. */
 const useCollection = (name, options) => {
   const opts = options || {};
   const { filter, sort, max } = opts;
+  const whereField = opts.where ? opts.where[0] : null;
+  const whereValue = opts.where ? opts.where[1] : null;
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -160,7 +184,7 @@ const useCollection = (name, options) => {
             fb.db, 'artifacts', fb.APP_ID, 'users', fb.FOUNDATION_UID, name
           );
           unsubscribe = fb.onSnapshot(
-            fb.query(ref),
+            whereField ? fb.query(ref, fb.where(whereField, '==', whereValue)) : fb.query(ref),
             (snap) => {
               const rows = [];
               snap.forEach((d) => rows.push(Object.assign({ id: d.id }, d.data())));
@@ -176,13 +200,13 @@ const useCollection = (name, options) => {
       else window.addEventListener('fbase-ready', run, { once: true });
     };
 
+    const fetchRest = (id) => (whereField
+      ? runEqualsQuery(id, name, whereField, whereValue)
+      : fetchAllDocs(DOCS_URL + 'artifacts/fundacion-cloe/users/' + id + '/' + name + '?pageSize=100'));
+
     const viaRest = () => {
       if (!uid || uid.indexOf('PLACEHOLDER') === 0) { publish([]); return; }
-      const url =
-        'https://firestore.googleapis.com/v1/projects/fundacion-cloe/databases/(default)/documents/' +
-        'artifacts/fundacion-cloe/users/' + uid + '/' + name + '?pageSize=100';
-
-      fetchAllDocs(url)
+      fetchRest(uid)
         .then(publish)
         .catch(viaSdk);
     };
@@ -192,14 +216,9 @@ const useCollection = (name, options) => {
     else window.addEventListener('fbase-ready', () => {
       if (!cancelled) {
         const ready = window.FBase && window.FBase.FOUNDATION_UID;
-        if (ready && ready.indexOf('PLACEHOLDER') !== 0) {
-          const url =
-            'https://firestore.googleapis.com/v1/projects/fundacion-cloe/databases/(default)/documents/' +
-            'artifacts/fundacion-cloe/users/' + ready + '/' + name + '?pageSize=100';
-          fetchAllDocs(url)
-            .then(publish)
-            .catch(viaSdk);
-        } else publish([]);
+        if (ready && ready.indexOf('PLACEHOLDER') === 0) publish([]);
+        else if (ready) fetchRest(ready).then(publish).catch(viaSdk);
+        else publish([]);
       }
     }, { once: true });
 
@@ -208,7 +227,7 @@ const useCollection = (name, options) => {
       window.clearTimeout(timeout);
       if (unsubscribe) unsubscribe();
     };
-  }, [name, max]);
+  }, [name, max, whereField, whereValue]);
 
   return { data, loading };
 };
@@ -533,11 +552,13 @@ const SociosGuardianes = () => {
   const { trackEvent } = window.SharedComponents;
 
   /* Los niveles se administran en el panel de Cloe (módulo Guardianes).
-     Los ocultos no salen. Si el panel no responde o no tiene niveles, se
+     Solo se piden los publicados: los ocultos son privados de la fundación y
+     Firestore no los entrega. Si el panel no responde o no tiene niveles, se
      muestra la lista de respaldo de GUARDIANES para que la sección nunca
      quede vacía. */
   const { data, loading } = useCollection('guardianes', {
-    filter: (g) => g.status !== 'hidden' && String(g.name || '').trim(),
+    where: ['status', 'published'],
+    filter: (g) => g.status === 'published' && String(g.name || '').trim(),
     sort: (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)
   });
   const colorSeguro = (c) => (/^#[0-9a-f]{6}$/i.test(String(c || '')) ? c : '#77368b');
