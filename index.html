@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://proyectoarcafundacion.cl/" />
   <link rel="canonical" href="https://proyectoarcafundacion.cl/" />
   <meta name="theme-color" content="#77368B" />
-  <link rel="icon" type="image/png" href="/media/logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="/media/logo-96.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -41,30 +41,30 @@
       }
     }
   </script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
-  <script src="https://petfi.io/widgets/foundation-rescues-widget.js"></script>
+  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
   <script src="/shared/dompurify.min.js"></script>
-  <script type="text/babel" src="/shared/layout.js?v=20260923c"></script>
-  <script type="text/babel" src="/shared/app.js?v=20261209"></script>
+  <script defer src="/shared/htm.min.js?v=3.1.1"></script>
+  <script defer src="/shared/layout.js?v=20261209-perf"></script>
+  <script defer src="/shared/app.js?v=20261209-perf"></script>
   <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { initializeFirestore, collection, query, where, orderBy, limit, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-    const firebaseConfig = { apiKey: "AIzaSyBVEpigRETBVYVcEhL1fvG0oM-Eph6teiI", authDomain: "fundacion-cloe.firebaseapp.com", projectId: "fundacion-cloe", storageBucket: "fundacion-cloe.firebasestorage.app", messagingSenderId: "911205802218", appId: "1:911205802218:web:86acc81671f9e643da7793" };
-    const FOUNDATION_UID = "sbvzDic2J1XpbstGsWYU4I4KkMy1";
-    const APP_ID = "fundacion-cloe";
-    const app = initializeApp(firebaseConfig); const db = initializeFirestore(app, { experimentalForceLongPolling: true });
-    window.FBase = { db, collection, query, where, orderBy, limit, onSnapshot, getDocs, FOUNDATION_UID, APP_ID };
-    window.dispatchEvent(new Event('fbase-ready'));
+  <!-- foto del hero: empieza a bajar antes de que React pinte el <img> -->
+  <link rel="preload" as="image" href="/media/fotos/frida-rescatada-la-serena-1200.webp" imagesrcset="/media/fotos/frida-rescatada-la-serena-640.webp 640w, /media/fotos/frida-rescatada-la-serena-1200.webp 1200w" imagesizes="(min-width: 1024px) 40vw, 100vw" fetchpriority="high" />
+  <script>
+    /* CMS de Fundación Cloe: el código compartido lee Firestore por REST con este UID.
+       El SDK de Firebase solo se descarga si esa lectura falla (loadFBase). */
+    window.FBaseConfig = {
+      FOUNDATION_UID: "sbvzDic2J1XpbstGsWYU4I4KkMy1",
+      APP_ID: "fundacion-cloe",
+      firebaseConfig: { apiKey: "AIzaSyBVEpigRETBVYVcEhL1fvG0oM-Eph6teiI", authDomain: "fundacion-cloe.firebaseapp.com", projectId: "fundacion-cloe", storageBucket: "fundacion-cloe.firebasestorage.app", messagingSenderId: "911205802218", appId: "1:911205802218:web:86acc81671f9e643da7793" },
+    };
   </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div id="root"></div>
 
-  <script type="text/babel">
+  <script type="module">
     const { Navbar, Footer, IconArrow, IconHeart, IconPaw, IconMail, IconInstagram, IconFacebook, IconTikTok, trackEvent } = window.SharedComponents;
     const {
       useReveal, useCollection, fmtDate, stripHtml, resumen,
@@ -75,32 +75,29 @@
 
     /* ---------- Hero ---------- */
     const Hero = () => (
-      <section className="hero" aria-labelledby="hero-title">
+      html`<section className="hero" aria-labelledby="hero-title">
         <div className="hero-folio" aria-hidden="true"><span>Arca / 01</span><span>Chile</span></div>
 
         <div className="hero-copy reveal">
           <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true"></span>Rescate felino y educación · Chile</p>
           <h1 id="hero-title">Rescatamos vidas, <em>transformamos historias.</em></h1>
           <p className="hero-lead">
-            Trabajamos por la protección y el bienestar de los gatos en situación de abandono en
-            La Serena, Coquimbo y Santiago. Los rescatamos, los rehabilitamos y acompañamos su
-            recuperación hasta encontrarles una familia responsable.
+            Trabajamos por la protección y el bienestar de los gatos en situación de abandono en La Serena, Coquimbo y Santiago. Los rescatamos, los rehabilitamos y acompañamos su recuperación hasta encontrarles una familia responsable.
           </p>
 
           <div className="hero-actions">
             <div className="hero-actions-row">
               <a className="button button--yellow" href="/adoptar"
-                onClick={() => trackEvent('adoption_start', { placement: 'hero' })}>
-                Adoptar un gato <IconArrow size={17} />
+                onClick=${() => trackEvent('adoption_start', { placement: 'hero' })}>
+                Adoptar un gato <${IconArrow} size=${17} />
               </a>
               <a className="button" href="/donar"
-                onClick={() => trackEvent('donation_start', { placement: 'hero' })}>
-                Donar <IconHeart size={17} />
+                onClick=${() => trackEvent('donation_start', { placement: 'hero' })}>
+                Donar <${IconHeart} size=${17} />
               </a>
             </div>
             <p className="hero-actions-note">
-              <strong>Dos formas de ayudar hoy.</strong> Abrir un hogar o sostener el cuidado de
-              quienes todavía esperan.
+              <strong>Dos formas de ayudar hoy.</strong> Abrir un hogar o sostener el cuidado de quienes todavía esperan.
             </p>
           </div>
 
@@ -112,12 +109,12 @@
 
         <figure className="hero-figure reveal">
           <div className="hero-image-wrap">
-            <img src="/media/fotos/frida-rescatada-la-serena.webp" width="1200" height="1200" fetchpriority="high"
+            <img src="/media/fotos/frida-rescatada-la-serena.webp" srcSet="/media/fotos/frida-rescatada-la-serena-640.webp 640w, /media/fotos/frida-rescatada-la-serena-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 100vw" width="1200" height="1200" fetchpriority="high"
               alt="Frida, gata gris y blanca rescatada en La Serena, echada sobre una cama con un pañuelo rojo al cuello." />
           </div>
           <figcaption><span>Frida</span><span>Rescatada en La Serena · adoptada</span></figcaption>
         </figure>
-      </section>
+      </section>`
     );
 
     /* ---------- Nuestra labor ---------- */
@@ -140,7 +137,7 @@
     ];
 
     const Labor = () => (
-      <section className="section" id="labor" aria-labelledby="labor-title">
+      html`<section className="section" id="labor" aria-labelledby="labor-title">
         <div className="wrap">
           <div className="section-head reveal">
             <div>
@@ -148,25 +145,23 @@
               <h2 id="labor-title">Cuidar también es construir futuro.</h2>
             </div>
             <p>
-              Trabajamos desde el rescate concreto y la educación cotidiana. Queremos que más
-              personas sepan cómo acompañar, prevenir el abandono y respetar a cada animal como un
-              ser sintiente.
+              Trabajamos desde el rescate concreto y la educación cotidiana. Queremos que más personas sepan cómo acompañar, prevenir el abandono y respetar a cada animal como un ser sintiente.
             </p>
           </div>
 
           <div className="mission-grid">
-            {PILARES.map((p) => (
-              <article className="mission-item reveal" key={p.num}>
-                <div className="mission-num">{p.num}</div>
+            ${PILARES.map((p) => (
+              html`<article className="mission-item reveal" key=${p.num}>
+                <div className="mission-num">${p.num}</div>
                 <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.copy}</p>
+                  <h3>${p.title}</h3>
+                  <p>${p.copy}</p>
                 </div>
-              </article>
+              </article>`
             ))}
           </div>
 
-          {/* Cifras entregadas por la fundación. El total de adopciones aún no lo tenemos. */}
+          <!-- Cifras entregadas por la fundación. El total de adopciones aún no lo tenemos. -->
           <div className="stat-grid reveal">
             <div className="stat">
               <span className="stat-value">+500</span>
@@ -187,12 +182,11 @@
           </div>
 
           <blockquote className="pull-quote reveal">
-            “Creemos que cada vida rescatada merece una segunda oportunidad: un hogar seguro, una
-            familia responsable y una vida digna, llena de amor.”
+            “Creemos que cada vida rescatada merece una segunda oportunidad: un hogar seguro, una familia responsable y una vida digna, llena de amor.”
             <cite>— Fundación Proyecto Arca</cite>
           </blockquote>
         </div>
-      </section>
+      </section>`
     );
 
     /* ---------- Adopción ---------- */
@@ -202,7 +196,7 @@
       );
 
       return (
-        <section className="section section--soft" id="adopcion" aria-labelledby="adopcion-title">
+        html`<section className="section section--soft" id="adopcion" aria-labelledby="adopcion-title">
           <div className="wrap">
             <div className="adoption-head reveal">
               <div>
@@ -210,62 +204,60 @@
                 <h2 id="adopcion-title">Conoce a quienes esperan una familia.</h2>
               </div>
               <p>
-                Adoptar es asumir una historia completa: sus cuidados, sus tiempos y la compañía que
-                construiremos juntas.
+                Adoptar es asumir una historia completa: sus cuidados, sus tiempos y la compañía que construiremos juntas.
               </p>
             </div>
 
-            <AvisoTraslado />
+            <${AvisoTraslado} />
 
-            <PetfiRescues id="petfi-foundation-rescues-home" limit={limite} />
+            <${PetfiRescues} id="petfi-foundation-rescues-home" limit=${limite} />
 
             <div className="petfi-foot">
               <a className="button" href="/adoptar"
-                onClick={() => trackEvent('adoption_start', { placement: 'home_grid' })}>
-                Ver todos los gatitos <IconArrow size={17} />
+                onClick=${() => trackEvent('adoption_start', { placement: 'home_grid' })}>
+                Ver todos los gatitos <${IconArrow} size=${17} />
               </a>
               <a className="text-link" href="/adoptar#proceso"
-                onClick={() => trackEvent('adoption_start', { placement: 'home_proceso_link' })}>
+                onClick=${() => trackEvent('adoption_start', { placement: 'home_proceso_link' })}>
                 Cómo es el proceso
               </a>
               <p className="petfi-credit">Fichas actualizadas por nosotras en Petfi.</p>
             </div>
           </div>
-        </section>
+        </section>`
       );
     };
 
     /* ---------- Cuidado sin fronteras ---------- */
     const Territorio = () => (
-      <section className="territory-band on-dark" aria-labelledby="territorio-title">
+      html`<section className="territory-band on-dark" aria-labelledby="territorio-title">
         <div className="wrap territory-grid">
           <div className="territory-copy reveal">
             <p className="eyebrow">Cuidado sin fronteras</p>
             <h2 id="territorio-title">La distancia no debería decidir quién recibe ayuda.</h2>
             <p>
-              Conectamos adopciones entre La Serena, Coquimbo y Santiago. Si el gato está en una
-              ciudad y su familia en otra, coordinamos el traslado con hogares temporales,
-              voluntarias y familias adoptantes para que ninguna historia quede aislada en el mapa.
+              Conectamos adopciones entre La Serena, Coquimbo y Santiago. Si el gato está en una ciudad y su familia en otra, coordinamos el traslado con hogares temporales, voluntarias y familias adoptantes para que ninguna historia quede aislada en el mapa.
             </p>
-            <div className="territory-panel" style={{ marginTop: '1.8rem' }}>
+            <div className="territory-panel" style=${{ marginTop: '1.8rem' }}>
               <p>Cuando una historia cambia de rumbo, toda la red avanza.</p>
               <small>Fundación Proyecto Arca · Rescate, cuidado y adopción responsable</small>
             </div>
           </div>
-          <MapaCuidado />
+          <${MapaCuidado} />
         </div>
-      </section>
+      </section>`
     );
 
     /* ---------- Historias de la red ---------- */
     const Historias = () => {
       const { data, loading } = useCollection('stories', {
         sort: (a, b) => Number(b.order || 0) - Number(a.order || 0),
-        max: 2
+        max: 2,
+        light: ['order'] // solo se muestran 2: no bajar las fotos de todas
       });
 
       return (
-        <section className="section" id="historias" aria-labelledby="historias-title">
+        html`<section className="section" id="historias" aria-labelledby="historias-title">
           <div className="wrap">
             <div className="stories-head reveal">
               <div>
@@ -273,51 +265,48 @@
                 <h2 id="historias-title">Cada rescate deja una huella.</h2>
               </div>
               <p>
-                Un espacio para contar procesos con honestidad: lo que vimos, lo que aprendimos y lo
-                que aún queda por hacer.
+                Un espacio para contar procesos con honestidad: lo que vimos, lo que aprendimos y lo que aún queda por hacer.
               </p>
             </div>
 
-            {loading ? <Cargando label="Cargando historias…" /> : null}
+            ${loading ? html`<${Cargando} label="Cargando historias…" />` : null}
 
-            {!loading && data.length > 0 ? (
-              <React.Fragment>
+            ${!loading && data.length > 0 ? (
+              html`<${React.Fragment}>
                 <div className="story-grid">
-                  {data.map((story, i) => (
-                    <a className={'story-card reveal' + (story.image ? ' story-card--photo' : '')} key={story.id} href={'/historias?h=' + story.id}>
+                  ${data.map((story, i) => (
+                    html`<a className=${'story-card reveal' + (story.image ? ' story-card--photo' : '')} key=${story.id} href=${'/historias?h=' + story.id}>
                       <div className="story-index" aria-hidden="true">
-                        {story.image ? <img src={story.image} alt="" /> : null}
-                        <span>{'0' + (i + 1)}</span>
+                        ${story.image ? html`<img src=${story.image} alt="" />` : null}
+                        <span>${'0' + (i + 1)}</span>
                       </div>
                       <div className="story-body">
-                        <span className="story-kicker">Rescate{story.date ? ' · ' + fmtDate(story.date) : ''}</span>
-                        <h3>{story.title}</h3>
-                        <p>{resumen(story.testimonial || stripHtml(story.content), 150)}</p>
-                        <span className="text-link">Leer más <IconArrow size={16} /></span>
+                        <span className="story-kicker">Rescate${story.date ? ' · ' + fmtDate(story.date) : ''}</span>
+                        <h3>${story.title}</h3>
+                        <p>${resumen(story.testimonial || stripHtml(story.content), 150)}</p>
+                        <span className="text-link">Leer más <${IconArrow} size=${16} /></span>
                       </div>
-                    </a>
+                    </a>`
                   ))}
                 </div>
-                <p style={{ marginTop: '1.8rem', marginBottom: 0 }}>
-                  <a className="text-link" href="/historias">Ver todas las historias <IconArrow size={16} /></a>
+                <p style=${{ marginTop: '1.8rem', marginBottom: 0 }}>
+                  <a className="text-link" href="/historias">Ver todas las historias <${IconArrow} size=${16} /></a>
                 </p>
-              </React.Fragment>
+              </${React.Fragment}>`
             ) : null}
 
-            {!loading && data.length === 0 ? (
-              <EstadoVacio titulo="Estamos escribiendo las primeras.">
+            ${!loading && data.length === 0 ? (
+              html`<${EstadoVacio} titulo="Estamos escribiendo las primeras.">
                 <p>
-                  Tenemos historias que merecen contarse bien: Tony, que esperó un año y medio;
-                  Frida, que esperó otro; Toñito, que superó todos los pronósticos. Las publicaremos
-                  aquí. Mientras tanto, las vas a encontrar en nuestro Instagram.
+                  Tenemos historias que merecen contarse bien: Tony, que esperó un año y medio; Frida, que esperó otro; Toñito, que superó todos los pronósticos. Las publicaremos aquí. Mientras tanto, las vas a encontrar en nuestro Instagram.
                 </p>
-                <a className="button button--outline" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                <a className="button button--outline" href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
                   Seguirnos en Instagram
                 </a>
-              </EstadoVacio>
+              </${EstadoVacio}>`
             ) : null}
           </div>
-        </section>
+        </section>`
       );
     };
 
@@ -359,7 +348,7 @@
     ];
 
     const ComoAyudar = () => (
-      <section className="section help-section on-dark" id="ayudar" aria-labelledby="ayudar-title">
+      html`<section className="section help-section on-dark" id="ayudar" aria-labelledby="ayudar-title">
         <div className="wrap">
           <div className="section-head reveal">
             <div>
@@ -367,61 +356,58 @@
               <h2 id="ayudar-title">Hay muchas formas de hacer espacio.</h2>
             </div>
             <p>
-              Elige una acción posible para ti. Cuando se sostiene en comunidad, cada gesto se
-              convierte en cuidado concreto.
+              Elige una acción posible para ti. Cuando se sostiene en comunidad, cada gesto se convierte en cuidado concreto.
             </p>
           </div>
 
           <div className="help-grid">
-            {AYUDAS.map((item) => (
-              <article className="help-card reveal" key={item.num}>
-                <span className="help-card-number">{item.num}</span>
+            ${AYUDAS.map((item) => (
+              html`<article className="help-card reveal" key=${item.num}>
+                <span className="help-card-number">${item.num}</span>
                 <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
+                  <h3>${item.title}</h3>
+                  <p>${item.copy}</p>
                 </div>
-                <a className="arrow-link" href={item.href}
-                  target={item.external ? '_blank' : undefined}
-                  rel={item.external ? 'noreferrer' : undefined}
-                  onClick={() => trackEvent(item.event, { placement: 'help_grid', help_type: item.num.split(' / ')[1].toLowerCase() })}>
-                  {item.cta} <IconArrow size={16} />
+                <a className="arrow-link" href=${item.href}
+                  target=${item.external ? '_blank' : undefined}
+                  rel=${item.external ? 'noreferrer' : undefined}
+                  onClick=${() => trackEvent(item.event, { placement: 'help_grid', help_type: item.num.split(' / ')[1].toLowerCase() })}>
+                  ${item.cta} <${IconArrow} size=${16} />
                 </a>
-              </article>
+              </article>`
             ))}
           </div>
 
-          <p style={{ marginTop: '2rem', marginBottom: 0 }}>
-            <a className="text-link" href="/como-ayudar">Ver cada forma en detalle <IconArrow size={16} /></a>
+          <p style=${{ marginTop: '2rem', marginBottom: 0 }}>
+            <a className="text-link" href="/como-ayudar">Ver cada forma en detalle <${IconArrow} size=${16} /></a>
           </p>
         </div>
-      </section>
+      </section>`
     );
 
     /* ---------- Aporte directo ---------- */
     const Donar = () => (
-      <section className="donation-section on-dark" id="donar" aria-labelledby="donar-title">
+      html`<section className="donation-section on-dark" id="donar" aria-labelledby="donar-title">
         <div className="wrap donation-layout">
           <div className="donation-copy reveal">
             <p className="eyebrow">07 / Aporte directo</p>
             <h2 id="donar-title">Tu ayuda llega a una vida.</h2>
             <p>
-              Alimentación, arena, esterilizaciones, exámenes y traslados. Cada aporte se convierte
-              en algo concreto para un gato que hoy está esperando. Puedes hacerlo una vez o
-              acompañarnos todos los meses como Socio Guardián FPA 365.
+              Alimentación, arena, esterilizaciones, exámenes y traslados. Cada aporte se convierte en algo concreto para un gato que hoy está esperando. Puedes hacerlo una vez o acompañarnos todos los meses como Socio Guardián FPA 365.
             </p>
             <a className="button button--yellow" href="/donar"
-              onClick={() => trackEvent('donation_start', { placement: 'home_donation_band' })}>
-              Ver todas las formas de donar <IconArrow size={17} />
+              onClick=${() => trackEvent('donation_start', { placement: 'home_donation_band' })}>
+              Ver todas las formas de donar <${IconArrow} size=${17} />
             </a>
           </div>
-          <HojaTransferencia />
+          <${HojaTransferencia} />
         </div>
-      </section>
+      </section>`
     );
 
     /* ---------- Contacto ---------- */
     const Contacto = () => (
-      <section className="section" id="contacto" aria-labelledby="contacto-title">
+      html`<section className="section" id="contacto" aria-labelledby="contacto-title">
         <div className="wrap">
           <div className="section-head reveal">
             <div>
@@ -429,37 +415,36 @@
               <h2 id="contacto-title">Hablemos de cómo ayudar.</h2>
             </div>
             <p>
-              Estamos en La Serena, Coquimbo y Santiago. No publicamos una dirección de refugio: así
-              cuidamos a los gatos y coordinamos cada visita con calma y responsabilidad.
+              Estamos en La Serena, Coquimbo y Santiago. No publicamos una dirección de refugio: así cuidamos a los gatos y coordinamos cada visita con calma y responsabilidad.
             </p>
           </div>
 
           <div className="split reveal">
             <div className="split-body">
               <div className="contact-list">
-                <a href={'mailto:' + CONTACT_EMAIL}
-                  onClick={() => trackEvent('contact_start', { placement: 'home', method: 'email' })}>
-                  <IconMail size={17} /> {CONTACT_EMAIL}
+                <a href=${'mailto:' + CONTACT_EMAIL}
+                  onClick=${() => trackEvent('contact_start', { placement: 'home', method: 'email' })}>
+                  <${IconMail} size=${17} /> ${CONTACT_EMAIL}
                 </a>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-                  <IconInstagram size={17} /> @fundacionproyectoarca
+                <a href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                  <${IconInstagram} size=${17} /> @fundacionproyectoarca
                 </a>
                 <a href="https://www.instagram.com/proyectoarcaeduca/" target="_blank" rel="noreferrer">
-                  <IconInstagram size={17} /> @proyectoarcaeduca · educación
+                  <${IconInstagram} size=${17} /> @proyectoarcaeduca · educación
                 </a>
-                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer"
+                <a href=${FACEBOOK_URL} target="_blank" rel="noreferrer"
                   aria-label="Facebook de Fundación Proyecto Arca">
-                  <IconFacebook size={17} /> Facebook · {FACEBOOK_LABEL}
+                  <${IconFacebook} size=${17} /> Facebook · ${FACEBOOK_LABEL}
                 </a>
-                <a href={TIKTOK_URL} target="_blank" rel="noreferrer"
-                  aria-label={'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
-                  <IconTikTok size={17} /> TikTok · {TIKTOK_HANDLE}
+                <a href=${TIKTOK_URL} target="_blank" rel="noreferrer"
+                  aria-label=${'TikTok ' + TIKTOK_HANDLE + ' de Fundación Proyecto Arca'}>
+                  <${IconTikTok} size=${17} /> TikTok · ${TIKTOK_HANDLE}
                 </a>
                 <p>Respondemos lo antes posible. Somos un equipo pequeño y voluntario.</p>
               </div>
-              <p style={{ marginTop: '1.6rem', marginBottom: 0 }}>
+              <p style=${{ marginTop: '1.6rem', marginBottom: 0 }}>
                 <a className="button button--outline" href="/contacto"
-                  onClick={() => trackEvent('contact_start', { placement: 'home', method: 'form' })}>
+                  onClick=${() => trackEvent('contact_start', { placement: 'home', method: 'form' })}>
                   Escribirnos por el formulario
                 </a>
               </p>
@@ -467,40 +452,39 @@
 
             <div className="contact-block">
               <h3>¿Tienes una pregunta sobre adopción, educación o colaboración?</h3>
-              <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
-                Escríbenos y lo vemos juntas. También coordinamos charlas de tenencia responsable en
-                colegios y jardines infantiles.
+              <p style=${{ margin: 0, color: 'var(--muted)', fontSize: '0.9rem' }}>
+                Escríbenos y lo vemos juntas. También coordinamos charlas de tenencia responsable en colegios y jardines infantiles.
               </p>
             </div>
           </div>
         </div>
-      </section>
+      </section>`
     );
 
     /* ---------- App ---------- */
     const App = () => {
       useReveal();
       return (
-        <React.Fragment>
-          <Navbar active="inicio" />
+        html`<${React.Fragment}>
+          <${Navbar} active="inicio" />
           <main id="contenido">
-            <Hero />
-            <FranjaCiudades />
-            <Labor />
-            <Adopcion />
-            <Territorio />
-            <Historias />
-            <ComoAyudar />
-            <SociosGuardianes />
-            <Donar />
-            <Contacto />
+            <${Hero} />
+            <${FranjaCiudades} />
+            <${Labor} />
+            <${Adopcion} />
+            <${Territorio} />
+            <${Historias} />
+            <${ComoAyudar} />
+            <${SociosGuardianes} />
+            <${Donar} />
+            <${Contacto} />
           </main>
-          <Footer />
-        </React.Fragment>
+          <${Footer} />
+        </${React.Fragment}>`
       );
     };
 
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
   </script>
 </body>
 </html>
