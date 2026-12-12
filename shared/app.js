@@ -160,13 +160,27 @@ const runEqualsQuery = (uid, name, field, value) =>
    antiguos sin `order`, sin descargar las fotos que no se ven. */
 const useCollection = (name, options) => {
   const opts = options || {};
-  const { filter, sort, max } = opts;
+  const { filter, sort, max, deferUntil } = opts;
   const light = opts.light && max ? opts.light : null;
   const lightKey = light ? light.join(',') : '';
   const whereField = opts.where ? opts.where[0] : null;
   const whereValue = opts.where ? opts.where[1] : null;
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [ready, setReady] = useState(!deferUntil);
+
+  // Las historias incluyen fotos grandes en el documento. Iniciar la consulta
+  // y su plazo de 12 s cuando la sección de portada se acerque a la pantalla.
+  useEffect(() => {
+    if (ready) return;
+    const section = document.getElementById(deferUntil);
+    if (!section || !('IntersectionObserver' in window)) { setReady(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setReady(true);
+    }, { rootMargin: '1000px 0px' });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [deferUntil, ready]);
 
   // Las funciones llegan inline desde las páginas, así que no van en las deps.
   const filterRef = useRef(filter);
@@ -175,6 +189,7 @@ const useCollection = (name, options) => {
   sortRef.current = sort;
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     let unsubscribe = null;
 
@@ -264,7 +279,7 @@ const useCollection = (name, options) => {
       window.clearTimeout(timeout);
       if (unsubscribe) unsubscribe();
     };
-  }, [name, max, whereField, whereValue, lightKey]);
+  }, [name, max, whereField, whereValue, lightKey, ready]);
 
   return { data, loading };
 };

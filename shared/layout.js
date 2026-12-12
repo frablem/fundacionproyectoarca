@@ -119,12 +119,12 @@ const GUARDIANES = [
 /* Donar no va en navLinks: tiene su propio botón siempre visible. */
 const navLinks = [
   { key: 'inicio', name: 'Inicio', href: '/' },
-  { key: 'nosotras', name: 'Nosotras', href: '/nosotras' },
-  { key: 'adoptar', name: 'Adoptar', href: '/adoptar' },
-  { key: 'como-ayudar', name: 'Cómo ayudar', href: '/como-ayudar' },
-  { key: 'noticias', name: 'Noticias', href: '/noticias' },
-  { key: 'historias', name: 'Historias', href: '/historias' },
-  { key: 'contacto', name: 'Contacto', href: '/contacto' }
+  { key: 'nosotras', name: 'Nosotras', href: '/nosotras/' },
+  { key: 'adoptar', name: 'Adoptar', href: '/adoptar/' },
+  { key: 'como-ayudar', name: 'Cómo ayudar', href: '/como-ayudar/' },
+  { key: 'noticias', name: 'Noticias', href: '/noticias/' },
+  { key: 'historias', name: 'Historias', href: '/historias/' },
+  { key: 'contacto', name: 'Contacto', href: '/contacto/' }
 ];
 
 const seoConfigByPath = {
@@ -132,31 +132,31 @@ const seoConfigByPath = {
     description: 'Fundación Proyecto Arca rescata, rehabilita y busca familias responsables para gatos abandonados en La Serena, Coquimbo y Santiago. Adopta, dona o hazte Socio Guardián FPA 365.',
     keywords: 'adoptar gatos Chile, rescate felino La Serena, adopción gatos Coquimbo, adopción gatos Santiago, fundación gatos Chile, donar rescate animal'
   },
-  '/nosotras': {
+  '/nosotras/': {
     description: 'Somos un equipo de mujeres que rescata, rehabilita y educa por el bienestar de los gatos en La Serena, Coquimbo y Santiago. Conoce nuestra historia y cómo trabajamos.',
     keywords: 'fundación proyecto arca, quiénes somos, rescate felino Chile, equipo rescate gatos, tenencia responsable'
   },
-  '/adoptar': {
+  '/adoptar/': {
     description: 'Gatitos en adopción de Fundación Proyecto Arca. Conoce el proceso, los requisitos y postula. Si vives en La Serena o Santiago, coordinamos el traslado de tu gato.',
     keywords: 'gatos en adopción, adoptar gato La Serena, adoptar gato Coquimbo, adoptar gato Santiago, adopción responsable felina'
   },
-  '/como-ayudar': {
+  '/como-ayudar/': {
     description: 'Donar, adoptar, ser hogar temporal o difundir. Cuatro formas concretas de sostener el rescate felino de Fundación Proyecto Arca.',
     keywords: 'ayudar fundación gatos, hogar temporal gatos, voluntariado rescate animal, difundir adopción, colaborar rescate felino'
   },
-  '/donar': {
+  '/donar/': {
     description: 'Dona a Fundación Proyecto Arca por transferencia bancaria o hazte Socio Guardián FPA 365 con un aporte mensual desde $3.000. Cada aporte sostiene alimentación, veterinario y traslados.',
     keywords: 'donar gatos Chile, socios guardianes FPA 365, aporte mensual rescate animal, transferencia donación fundación'
   },
-  '/noticias': {
+  '/noticias/': {
     description: 'Noticias, contenido educativo y novedades de Fundación Proyecto Arca sobre rescate felino y tenencia responsable.',
     keywords: 'noticias rescate felino, educación tenencia responsable, blog fundación gatos Chile'
   },
-  '/historias': {
+  '/historias/': {
     description: 'Historias reales de rescate de Fundación Proyecto Arca. Cada gato rescatado deja una huella y una segunda oportunidad.',
     keywords: 'historias de rescate gatos, casos rescate felino Chile, antes y después adopción'
   },
-  '/contacto': {
+  '/contacto/': {
     description: 'Escríbenos para ofrecer hogar temporal, colaborar o pedir una charla educativa. Fundación Proyecto Arca, La Serena, Coquimbo y Santiago.',
     keywords: 'contacto fundación proyecto arca, escribir fundación gatos, charlas tenencia responsable'
   }
@@ -203,8 +203,9 @@ const upsertMeta = (attr, key, content) => {
 
 const initSeo = () => {
   let path = window.location.pathname.replace(/\/index\.html$/, '/');
-  if (path.length > 1) path = path.replace(/\/$/, '');
-  const cfg = seoConfigByPath[path] || seoConfigByPath['/'];
+  if (!path.endsWith('/')) path += '/';
+  const cfg = seoConfigByPath[path];
+  if (!cfg) return; // Conservar el título y la descripción de la página 404.
   const title = document.title;
 
   upsertMeta('name', 'description', cfg.description);
@@ -219,7 +220,7 @@ const initSeo = () => {
   upsertMeta('name', 'twitter:description', cfg.description);
 
   if (BASE_URL) {
-    const absolute = BASE_URL + (path === '/' ? '/' : path);
+    const absolute = BASE_URL + path;
     upsertMeta('property', 'og:url', absolute);
     upsertMeta('property', 'og:image', BASE_URL + '/media/og.jpg');
     upsertMeta('name', 'twitter:image', BASE_URL + '/media/og.jpg');
@@ -364,7 +365,7 @@ const Navbar = ({ active }) => {
           <a className="nav-instagram" href=${INSTAGRAM_URL} target="_blank" rel="noreferrer">
             <${IconInstagram} size=${17} /> Instagram
           </a>
-          <a className="nav-donate" href="/donar"
+          <a className="nav-donate" href="/donar/"
             aria-current=${active === 'donar' ? 'page' : undefined}
             onClick=${() => { trackEvent('donation_start', { placement: 'navbar' }); setOpen(false); }}>
             Donar
@@ -402,7 +403,7 @@ const Footer = () => (
             ${navLinks.map((link) => (
               html`<a key=${link.key} href=${link.href}>${link.name}</a>`
             ))}
-            <a href="/donar">Donar</a>
+            <a href="/donar/">Donar</a>
           </nav>
         </div>
 
@@ -439,7 +440,7 @@ const Footer = () => (
             ${FOUNDATION_NAME}<br />
             RUT ${RUT_ONG}<br />
             Comprobantes a ${CONTACT_EMAIL}
-            <a className="footer-donate-link" href="/donar"
+            <a className="footer-donate-link" href="/donar/"
               onClick=${() => trackEvent('donation_start', { placement: 'footer' })}>
               Ver formas de aportar
             </a>

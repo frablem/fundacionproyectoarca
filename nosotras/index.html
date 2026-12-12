@@ -10,21 +10,19 @@
   <meta property="og:description" content="Somos un equipo de mujeres que rescata, rehabilita y educa por el bienestar de los gatos en La Serena, Coquimbo y Santiago." />
   <meta property="og:image" content="https://proyectoarcafundacion.cl/media/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:url" content="https://proyectoarcafundacion.cl/nosotras" />
-  <link rel="canonical" href="https://proyectoarcafundacion.cl/nosotras" />
+  <meta property="og:url" content="https://proyectoarcafundacion.cl/nosotras/" />
+  <link rel="canonical" href="https://proyectoarcafundacion.cl/nosotras/" />
   <meta name="theme-color" content="#77368B" />
   <link rel="icon" type="image/png" href="/media/logo-96.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="/shared/dompurify.min.js"></script>
+  <link rel="preload" as="font" href="/shared/fonts/cabin-condensed-latin-700-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/shared/fonts/cabin-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/shared/global.css?v=20261211" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
+  <script defer crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="/shared/react-18.3.1.min.js"></script>
+  <script defer crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="/shared/react-dom-18.3.1.min.js"></script>
   <script defer src="/shared/htm.min.js?v=3.1.1"></script>
-  <script defer src="/shared/layout.js?v=20261209-perf"></script>
-  <script defer src="/shared/app.js?v=20261209-perf"></script>
-  <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
+  <script defer src="/shared/layout.js?v=20261211-perf"></script>
+  <script defer src="/shared/app.js?v=20261211-perf"></script>
   <script>
     /* CMS de Fundación Cloe: el código compartido lee Firestore por REST con este UID.
        El SDK de Firebase solo se descarga si esa lectura falla (loadFBase). */
@@ -126,11 +124,11 @@
                   En Fundación Proyecto Arca trabajamos por la protección y el bienestar de los gatos en situación de abandono en las ciudades de La Serena, Coquimbo y Santiago.
                 </p>
                 <div className="page-hero-actions">
-                  <a className="button" href="/adoptar"
+                  <a className="button" href="/adoptar/"
                     onClick=${() => trackEvent('adoption_start', { placement: 'nosotras_hero' })}>
                     Ver gatitos en adopción <${IconArrow} size=${17} />
                   </a>
-                  <a className="button button--outline" href="/donar"
+                  <a className="button button--outline" href="/donar/"
                     onClick=${() => trackEvent('donation_start', { placement: 'nosotras_hero' })}>
                     Apoyar el rescate
                   </a>
@@ -324,7 +322,7 @@
                       <a className="button button--outline" href=${INSTAGRAM_EDUCA_URL} target="_blank" rel="noreferrer">
                         Ver @proyectoarcaeduca
                       </a>
-                      <a className="button button--outline" href="/contacto"
+                      <a className="button button--outline" href="/contacto/"
                         onClick=${() => trackEvent('contact_start', { placement: 'nosotras_educa' })}>
                         Solicitar una charla
                       </a>
@@ -338,9 +336,9 @@
               titulo="¿Nos acompañas?"
               texto="Adoptar, dar hogar temporal o aportar cada mes. Cualquiera de las tres cambia lo que podemos hacer el próximo rescate."
               acciones=${html`<${React.Fragment}>
-                  <a className="button button--light" href="/adoptar"
+                  <a className="button button--light" href="/adoptar/"
                     onClick=${() => trackEvent('adoption_start', { placement: 'nosotras_cierre' })}>Adoptar</a>
-                  <a className="button button--ghost-light" href="/como-ayudar">Otras formas de ayudar</a>
+                  <a className="button button--ghost-light" href="/como-ayudar/">Otras formas de ayudar</a>
                 </${React.Fragment}>`}
             />
           </main>
