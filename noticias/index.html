@@ -10,21 +10,20 @@
   <meta property="og:description" content="Novedades, campañas y contenido educativo sobre rescate felino y tenencia responsable." />
   <meta property="og:image" content="https://proyectoarcafundacion.cl/media/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:url" content="https://proyectoarcafundacion.cl/noticias" />
-  <link rel="canonical" href="https://proyectoarcafundacion.cl/noticias" />
+  <meta property="og:url" content="https://proyectoarcafundacion.cl/noticias/" />
+  <link rel="canonical" href="https://proyectoarcafundacion.cl/noticias/" />
   <meta name="theme-color" content="#77368B" />
   <link rel="icon" type="image/png" href="/media/logo-96.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="/shared/dompurify.min.js"></script>
+  <link rel="preload" as="font" href="/shared/fonts/cabin-condensed-latin-700-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/shared/fonts/cabin-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/shared/global.css?v=20261211" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
+  <script defer crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="/shared/react-18.3.1.min.js"></script>
+  <script defer crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="/shared/react-dom-18.3.1.min.js"></script>
+  <script defer src="/shared/dompurify.min.js"></script>
   <script defer src="/shared/htm.min.js?v=3.1.1"></script>
-  <script defer src="/shared/layout.js?v=20261209-perf"></script>
-  <script defer src="/shared/app.js?v=20261209-perf"></script>
-  <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
+  <script defer src="/shared/layout.js?v=20261211-perf"></script>
+  <script defer src="/shared/app.js?v=20261211-perf"></script>
   <script>
     /* CMS de Fundación Cloe: el código compartido lee Firestore por REST con este UID.
        El SDK de Firebase solo se descarga si esa lectura falla (loadFBase). */
@@ -49,13 +48,13 @@
 
     const Detalle = ({ post }) => {
       const cats = parseCategories(post.categories);
-      const url = (BASE_URL || window.location.origin) + '/noticias?post=' + (post.slug || post.id);
+      const url = (BASE_URL || window.location.origin) + '/noticias/?post=' + encodeURIComponent(post.slug || post.id);
 
       return (
         html`<section className="section" aria-labelledby="detalle-title">
           <div className="wrap">
             <p style=${{ marginBottom: '1.4rem' }}>
-              <a className="text-link" href="/noticias">← Volver a noticias</a>
+              <a className="text-link" href="/noticias/">← Volver a noticias</a>
             </p>
 
             <div className="detail-head reveal">
@@ -123,7 +122,7 @@
 
             <div className="article-grid">
               ${visibles.map((p) => (
-                html`<a className="article-card reveal" key=${p.id} href=${'/noticias?post=' + (p.slug || p.id)}>
+                html`<a className="article-card reveal" key=${p.id} href=${'/noticias/?post=' + encodeURIComponent(p.slug || p.id)}>
                   ${p.banner || p.thumbnail ? (
                     html`<figure><img src=${p.banner || p.thumbnail} alt="" loading="lazy" /></figure>`
                   ) : null}
@@ -188,7 +187,7 @@
                 <div className="wrap">
                   <${EstadoVacio} titulo="No encontramos esa publicación.">
                     <p>Puede que haya cambiado de dirección o que ya no esté publicada.</p>
-                    <a className="button button--outline" href="/noticias">Ver todas las noticias</a>
+                    <a className="button button--outline" href="/noticias/">Ver todas las noticias</a>
                   </${EstadoVacio}>
                 </div>
               </section>`
@@ -215,9 +214,9 @@
               titulo="Cada publicación empieza con un rescate."
               texto="Y cada rescate se sostiene con alguien que aportó, adoptó o prestó su casa."
               acciones=${html`<${React.Fragment}>
-                  <a className="button button--light" href="/donar"
+                  <a className="button button--light" href="/donar/"
                     onClick=${() => trackEvent('donation_start', { placement: 'noticias_cierre' })}>Donar</a>
-                  <a className="button button--ghost-light" href="/adoptar"
+                  <a className="button button--ghost-light" href="/adoptar/"
                     onClick=${() => trackEvent('adoption_start', { placement: 'noticias_cierre' })}>Adoptar</a>
                 </${React.Fragment}>`}
             />

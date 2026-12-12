@@ -14,10 +14,10 @@
   <link rel="canonical" href="https://proyectoarcafundacion.cl/" />
   <meta name="theme-color" content="#77368B" />
   <link rel="icon" type="image/png" href="/media/logo-96.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" href="/shared/fonts/cabin-condensed-latin-700-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/shared/fonts/cabin-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/shared/global.css?v=20261211" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,13 +41,11 @@
       }
     }
   </script>
-  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="/shared/dompurify.min.js"></script>
+  <script defer crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="/shared/react-18.3.1.min.js"></script>
+  <script defer crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="/shared/react-dom-18.3.1.min.js"></script>
   <script defer src="/shared/htm.min.js?v=3.1.1"></script>
-  <script defer src="/shared/layout.js?v=20261209-perf"></script>
-  <script defer src="/shared/app.js?v=20261209-perf"></script>
-  <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
+  <script defer src="/shared/layout.js?v=20261211-perf"></script>
+  <script defer src="/shared/app.js?v=20261211-perf"></script>
   <!-- foto del hero: empieza a bajar antes de que React pinte el <img> -->
   <link rel="preload" as="image" href="/media/fotos/frida-rescatada-la-serena-1200.webp" imagesrcset="/media/fotos/frida-rescatada-la-serena-640.webp 640w, /media/fotos/frida-rescatada-la-serena-1200.webp 1200w" imagesizes="(min-width: 1024px) 40vw, 100vw" fetchpriority="high" />
   <script>
@@ -87,11 +85,11 @@
 
           <div className="hero-actions">
             <div className="hero-actions-row">
-              <a className="button button--yellow" href="/adoptar"
+              <a className="button button--yellow" href="/adoptar/"
                 onClick=${() => trackEvent('adoption_start', { placement: 'hero' })}>
                 Adoptar un gato <${IconArrow} size=${17} />
               </a>
-              <a className="button" href="/donar"
+              <a className="button" href="/donar/"
                 onClick=${() => trackEvent('donation_start', { placement: 'hero' })}>
                 Donar <${IconHeart} size=${17} />
               </a>
@@ -213,11 +211,11 @@
             <${PetfiRescues} id="petfi-foundation-rescues-home" limit=${limite} />
 
             <div className="petfi-foot">
-              <a className="button" href="/adoptar"
+              <a className="button" href="/adoptar/"
                 onClick=${() => trackEvent('adoption_start', { placement: 'home_grid' })}>
                 Ver todos los gatitos <${IconArrow} size=${17} />
               </a>
-              <a className="text-link" href="/adoptar#proceso"
+              <a className="text-link" href="/adoptar/#proceso"
                 onClick=${() => trackEvent('adoption_start', { placement: 'home_proceso_link' })}>
                 Cómo es el proceso
               </a>
@@ -253,6 +251,7 @@
       const { data, loading } = useCollection('stories', {
         sort: (a, b) => Number(b.order || 0) - Number(a.order || 0),
         max: 2,
+        deferUntil: 'historias',
         light: ['order'] // solo se muestran 2: no bajar las fotos de todas
       });
 
@@ -275,9 +274,9 @@
               html`<${React.Fragment}>
                 <div className="story-grid">
                   ${data.map((story, i) => (
-                    html`<a className=${'story-card reveal' + (story.image ? ' story-card--photo' : '')} key=${story.id} href=${'/historias?h=' + story.id}>
+                    html`<a className=${'story-card reveal' + (story.image ? ' story-card--photo' : '')} key=${story.id} href=${'/historias/?h=' + encodeURIComponent(story.id)}>
                       <div className="story-index" aria-hidden="true">
-                        ${story.image ? html`<img src=${story.image} alt="" />` : null}
+                        ${story.image ? html`<img src=${story.image} alt="" loading="lazy" />` : null}
                         <span>${'0' + (i + 1)}</span>
                       </div>
                       <div className="story-body">
@@ -290,7 +289,7 @@
                   ))}
                 </div>
                 <p style=${{ marginTop: '1.8rem', marginBottom: 0 }}>
-                  <a className="text-link" href="/historias">Ver todas las historias <${IconArrow} size=${16} /></a>
+                  <a className="text-link" href="/historias/">Ver todas las historias <${IconArrow} size=${16} /></a>
                 </p>
               </${React.Fragment}>`
             ) : null}
@@ -317,7 +316,7 @@
         title: 'Sostener el cuidado',
         copy: 'Una transferencia ayuda a cubrir alimentación, atención veterinaria y traslados.',
         cta: 'Quiero participar',
-        href: '/donar',
+        href: '/donar/',
         event: 'donation_start'
       },
       {
@@ -325,7 +324,7 @@
         title: 'Abrir un hogar',
         copy: 'Conoce el proceso y encuentra una adopción que se construya con tiempo y compromiso.',
         cta: 'Quiero participar',
-        href: '/adoptar',
+        href: '/adoptar/',
         event: 'adoption_start'
       },
       {
@@ -333,7 +332,7 @@
         title: 'Ser hogar temporal',
         copy: 'Conversa con nosotras si puedes ofrecer un espacio seguro durante una recuperación.',
         cta: 'Quiero participar',
-        href: '/contacto?motivo=hogar_temporal',
+        href: '/contacto/?motivo=hogar_temporal',
         event: 'volunteer_start'
       },
       {
@@ -379,7 +378,7 @@
           </div>
 
           <p style=${{ marginTop: '2rem', marginBottom: 0 }}>
-            <a className="text-link" href="/como-ayudar">Ver cada forma en detalle <${IconArrow} size=${16} /></a>
+            <a className="text-link" href="/como-ayudar/">Ver cada forma en detalle <${IconArrow} size=${16} /></a>
           </p>
         </div>
       </section>`
@@ -395,7 +394,7 @@
             <p>
               Alimentación, arena, esterilizaciones, exámenes y traslados. Cada aporte se convierte en algo concreto para un gato que hoy está esperando. Puedes hacerlo una vez o acompañarnos todos los meses como Socio Guardián FPA 365.
             </p>
-            <a className="button button--yellow" href="/donar"
+            <a className="button button--yellow" href="/donar/"
               onClick=${() => trackEvent('donation_start', { placement: 'home_donation_band' })}>
               Ver todas las formas de donar <${IconArrow} size=${17} />
             </a>
@@ -443,7 +442,7 @@
                 <p>Respondemos lo antes posible. Somos un equipo pequeño y voluntario.</p>
               </div>
               <p style=${{ marginTop: '1.6rem', marginBottom: 0 }}>
-                <a className="button button--outline" href="/contacto"
+                <a className="button button--outline" href="/contacto/"
                   onClick=${() => trackEvent('contact_start', { placement: 'home', method: 'form' })}>
                   Escribirnos por el formulario
                 </a>

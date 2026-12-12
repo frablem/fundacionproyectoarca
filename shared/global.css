@@ -1,3 +1,29 @@
+/* Fontsource 5.3.1, Latin (SIL OFL). Los archivos de licencia están en fonts/. */
+@font-face {
+  font-family: 'Cabin';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/cabin-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cabin Condensed';
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/cabin-condensed-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cabin Condensed';
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/cabin-condensed-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cabin Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/cabin-condensed-latin-700-normal.woff2') format('woff2');
+}
+
 /* Fundación Proyecto Arca — sistema visual
    Base clara sobre papel crema, con morado y amarillo de marca como acentos.
    Paleta y tipografía derivadas del Manual de Marca (Gill Sans MT sustituida por Cabin). */

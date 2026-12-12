@@ -10,21 +10,20 @@
   <meta property="og:description" content="Cada rescate deja una huella. Historias reales de los gatos que pasaron por Proyecto Arca." />
   <meta property="og:image" content="https://proyectoarcafundacion.cl/media/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:url" content="https://proyectoarcafundacion.cl/historias" />
-  <link rel="canonical" href="https://proyectoarcafundacion.cl/historias" />
+  <meta property="og:url" content="https://proyectoarcafundacion.cl/historias/" />
+  <link rel="canonical" href="https://proyectoarcafundacion.cl/historias/" />
   <meta name="theme-color" content="#77368B" />
   <link rel="icon" type="image/png" href="/media/logo-96.png" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script src="/shared/dompurify.min.js"></script>
+  <link rel="preload" as="font" href="/shared/fonts/cabin-condensed-latin-700-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="/shared/fonts/cabin-latin-wght-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/shared/global.css?v=20261211" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
+  <script defer crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" src="/shared/react-18.3.1.min.js"></script>
+  <script defer crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" src="/shared/react-dom-18.3.1.min.js"></script>
+  <script defer src="/shared/dompurify.min.js"></script>
   <script defer src="/shared/htm.min.js?v=3.1.1"></script>
-  <script defer src="/shared/layout.js?v=20261209-perf"></script>
-  <script defer src="/shared/app.js?v=20261209-perf"></script>
-  <link rel="stylesheet" href="/shared/global.css?v=20260923c" />
+  <script defer src="/shared/layout.js?v=20261211-perf"></script>
+  <script defer src="/shared/app.js?v=20261211-perf"></script>
   <script>
     /* CMS de Fundación Cloe: el código compartido lee Firestore por REST con este UID.
        El SDK de Firebase solo se descarga si esa lectura falla (loadFBase). */
@@ -48,13 +47,13 @@
     const { CONTACT_EMAIL, INSTAGRAM_URL, BASE_URL } = window.SiteConfig;
 
     const Detalle = ({ historia }) => {
-      const url = (BASE_URL || window.location.origin) + '/historias?h=' + historia.id;
+      const url = (BASE_URL || window.location.origin) + '/historias/?h=' + encodeURIComponent(historia.id);
 
       return (
         html`<section className="section" aria-labelledby="detalle-title">
           <div className="wrap">
             <p style=${{ marginBottom: '1.4rem' }}>
-              <a className="text-link" href="/historias">← Volver a historias</a>
+              <a className="text-link" href="/historias/">← Volver a historias</a>
             </p>
 
             <div className="detail-head reveal">
@@ -84,7 +83,7 @@
                 target="_blank" rel="noreferrer">
                 Compartir por WhatsApp <${IconArrow} size=${16} />
               </a>
-              <a className="text-link" href="/adoptar"
+              <a className="text-link" href="/adoptar/"
                 onClick=${() => trackEvent('adoption_start', { placement: 'historia_detalle' })}>
                 Ver quiénes esperan hoy <${IconArrow} size=${16} />
               </a>
@@ -136,7 +135,7 @@
                 <div className="wrap">
                   <${EstadoVacio} titulo="No encontramos esa historia.">
                     <p>Puede que haya cambiado de dirección o que ya no esté publicada.</p>
-                    <a className="button button--outline" href="/historias">Ver todas las historias</a>
+                    <a className="button button--outline" href="/historias/">Ver todas las historias</a>
                   </${EstadoVacio}>
                 </div>
               </section>`
@@ -147,7 +146,7 @@
                 <div className="wrap">
                   <div className="story-grid">
                     ${data.map((h, i) => (
-                      html`<a className=${'story-card reveal' + (h.image ? ' story-card--photo' : '')} key=${h.id} href=${'/historias?h=' + h.id}>
+                      html`<a className=${'story-card reveal' + (h.image ? ' story-card--photo' : '')} key=${h.id} href=${'/historias/?h=' + encodeURIComponent(h.id)}>
                         <div className="story-index" aria-hidden="true">
                           ${h.image ? html`<img src=${h.image} alt="" loading="lazy" />` : null}
                           <span>${(i + 1) < 10 ? '0' + (i + 1) : (i + 1)}</span>
@@ -189,8 +188,8 @@
               titulo="Estas historias existen porque alguien ayudó."
               texto="Un hogar temporal, un traslado, una transferencia. Ninguna se sostiene sola."
               acciones=${html`<${React.Fragment}>
-                  <a className="button button--light" href="/como-ayudar">Quiero ayudar</a>
-                  <a className="button button--ghost-light" href="/adoptar"
+                  <a className="button button--light" href="/como-ayudar/">Quiero ayudar</a>
+                  <a className="button button--ghost-light" href="/adoptar/"
                     onClick=${() => trackEvent('adoption_start', { placement: 'historias_cierre' })}>Adoptar</a>
                 </${React.Fragment}>`}
             />
